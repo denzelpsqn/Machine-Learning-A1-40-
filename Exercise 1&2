@@ -1,0 +1,129 @@
+CHRIZZIAN DHENZHELLE PASUQUIN
+
+Exe 1
+
+Notebook Structure & Code Guide
+
+1. Import Libraries
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+from sklearn.datasets import fetch_california_housing
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.preprocessing import StandardScaler
+
+2. Load Dataset
+data = fetch_california_housing()
+df = pd.DataFrame(data.data, columns=data.feature_names)
+df['Target'] = data.target
+df.head()
+
+3. Preprocessing
+# Check missing values
+print(df.isnull().sum())
+
+# Split features and target
+X = df.drop('Target', axis=1)
+y = df['Target']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Scaling
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+4. Model Training
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+5. Predictions
+y_train_pred = model.predict(X_train)
+y_test_pred = model.predict(X_test)
+
+6. Evaluation Metrics
+# Training
+print("Training MAE:", mean_absolute_error(y_train, y_train_pred))
+print("Training MSE:", mean_squared_error(y_train, y_train_pred))
+print("Training R2:", r2_score(y_train, y_train_pred))
+
+# Testing
+print("Testing MAE:", mean_absolute_error(y_test, y_test_pred))
+print("Testing MSE:", mean_squared_error(y_test, y_test_pred))
+print("Testing R2:", r2_score(y_test, y_test_pred))
+
+7. Visualisations
+Scatter Plot (Actual vs Predicted)
+plt.scatter(y_test, y_test_pred)
+plt.xlabel("Actual Values")
+plt.ylabel("Predicted Values")
+plt.title("Actual vs Predicted")
+plt.show()
+
+Error Distribution
+errors = y_test - y_test_pred
+sns.histplot(errors, kde=True)
+plt.title("Error Distribution")
+plt.show()
+______________________________________________________________________________________________________
+
+Exe 2
+
+1. Import Libraries
+from sklearn.datasets import load_breast_cancer
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
+
+2. Load Dataset
+data = load_breast_cancer()
+df = pd.DataFrame(data.data, columns=data.feature_names)
+df['Target'] = data.target
+df.head()
+
+3. Preprocessing
+# Check missing values
+print(df.isnull().sum())
+
+# Features and target
+X = df.drop('Target', axis=1)
+y = df['Target']
+
+# Train-test split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# Scaling (important for Logistic Regression)
+scaler = StandardScaler()
+X_train = scaler.fit_transform(X_train)
+X_test = scaler.transform(X_test)
+
+4. Model Training (Logistic Regression)
+model = LogisticRegression(max_iter=10000)
+model.fit(X_train, y_train)
+
+5. Predictions
+y_train_pred = model.predict(X_train)
+y_test_pred = model.predict(X_test)
+
+6. Evaluation Metrics
+# Accuracy
+print("Training Accuracy:", accuracy_score(y_train, y_train_pred))
+print("Testing Accuracy:", accuracy_score(y_test, y_test_pred))
+
+# Detailed report
+print("\nClassification Report:\n", classification_report(y_test, y_test_pred))
+
+# Confusion Matrix
+print("\nConfusion Matrix:\n", confusion_matrix(y_test, y_test_pred))
+
+7. Visualisations
+Confusion Matrix Heatmap
+sns.heatmap(confusion_matrix(y_test, y_test_pred), annot=True, fmt='d')
+plt.title("Confusion Matrix")
+plt.xlabel("Predicted")
+plt.ylabel("Actual")
+plt.show()
